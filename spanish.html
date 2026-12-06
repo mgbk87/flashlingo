@@ -495,7 +495,7 @@
     </div>
     <div class="lang-card-info">
       <h2>Topic pages</h2>
-      <ul><li><a href="spanish-food-vocabulary.html">Spanish food vocabulary</a></li></ul>
+      <ul><li><a href="spanish-food-vocabulary.html">Spanish food vocabulary</a></li><li><a href="spanish-travel-vocabulary.html">Spanish travel vocabulary</a></li></ul>
     </div>
   </div>
 <div class="site-footer-links" style="max-width:720px;margin:8px auto 32px;padding:0 20px;text-align:center;font-size:.85rem;font-weight:700;line-height:2">
@@ -2642,6 +2642,7 @@ function showResults(type){
   if(type==='category-complete'){btn('🔄 Try Again','btn-secondary',()=>startCategory(currentCat));btn('📚 Pick Category','btn-secondary',()=>showScreen('screen-categories'));}
   if(type==='game-over'&&gameMode==='endless')btn('🔥 Play Again','btn-secondary',()=>startMode('endless'));
   if(type==='game-over'&&gameMode==='god')btn('⚡ God Mode Again','btn-secondary',()=>startMode('god'));
+  if(totalAnswered>0)btn('📤 Share my score','btn-secondary',()=>{location.href='score-card.html?lang=spanish&level='+wordLevel+'&mode='+(difficulty==='hard'?'hard':'easy')+'&score='+sessionScore+'&correct='+correctCount+'&total='+totalAnswered;});
   btn('🏠 Back to Home','btn-primary',()=>showScreen('screen-home'));
 }
 

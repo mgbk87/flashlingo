@@ -498,6 +498,10 @@
       <ul><li><a href="blog-malay-for-beginners.html">Why Malay Is a Great First Asian Language for English Speakers</a></li><li><a href="blog-spaced-repetition.html">The Science of Flashcards: Why Active Recall and Spaced Repetition Work</a></li><li><a href="blog-choosing-a-language.html">Which Language Should You Learn First? Comparing Flashlingo&#x27;s 12 Languages</a></li></ul>
       <p><a href="blog.html">All articles on the Flashlingo blog →</a> · <a href="index.html">Browse all 12 languages →</a></p>
     </div>
+    <div class="lang-card-info">
+      <h2>Topic pages</h2>
+      <ul><li><a href="indonesian-food-vocabulary.html">Indonesian food vocabulary</a></li></ul>
+    </div>
   </div>
 <div class="site-footer-links" style="max-width:720px;margin:8px auto 32px;padding:0 20px;text-align:center;font-size:.85rem;font-weight:700;line-height:2">
   <a href="index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="how-to-play.html">How to Play</a> · <a href="how-we-build-word-lists.html">Our Word Lists</a> · <a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a>
@@ -2094,6 +2098,7 @@ function showResults(type){
   if(type==='category-complete'){btn('🔄 Try Again','btn-secondary',()=>startCategory(currentCat));btn('📚 Pick Category','btn-secondary',()=>showScreen('screen-categories'));}
   if(type==='game-over'&&gameMode==='endless')btn('🔥 Play Again','btn-secondary',()=>startMode('endless'));
   if(type==='game-over'&&gameMode==='god')btn('⚡ God Mode Again','btn-secondary',()=>startMode('god'));
+  if(totalAnswered>0)btn('📤 Share my score','btn-secondary',()=>{location.href='score-card.html?lang=indonesian&level='+wordLevel+'&mode='+(difficulty==='hard'?'hard':'easy')+'&score='+sessionScore+'&correct='+correctCount+'&total='+totalAnswered;});
   btn('🏠 Back to Home','btn-primary',()=>showScreen('screen-home'));
 }
 

@@ -2094,6 +2094,7 @@ function showResults(type){
   if(type==='category-complete'){btn('🔄 Try Again','btn-secondary',()=>startCategory(currentCat));btn('📚 Pick Category','btn-secondary',()=>showScreen('screen-categories'));}
   if(type==='game-over'&&gameMode==='endless')btn('🔥 Play Again','btn-secondary',()=>startMode('endless'));
   if(type==='game-over'&&gameMode==='god')btn('⚡ God Mode Again','btn-secondary',()=>startMode('god'));
+  if(totalAnswered>0)btn('📤 Share my score','btn-secondary',()=>{location.href='score-card.html?lang=portuguese&level='+wordLevel+'&mode='+(difficulty==='hard'?'hard':'easy')+'&score='+sessionScore+'&correct='+correctCount+'&total='+totalAnswered;});
   btn('🏠 Back to Home','btn-primary',()=>showScreen('screen-home'));
 }
 
