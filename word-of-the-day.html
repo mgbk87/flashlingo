@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word of the Day — Flashlingo</title>
+<meta name="description" content="One everyday word a day in 12 languages: French, Spanish, German, Italian, Portuguese, Mandarin, Japanese, Korean, Malay, Vietnamese, Indonesian and Hindi, each with an example sentence.">
+<link rel="canonical" href="https://www.flashlingolanguage.com/word-of-the-day.html">
+<style>
+  :root { --ink:#1f2430; --muted:#5b6475; --line:#e3e6ee; --accent:#4f46e5; --soft:#f5f6fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; color:var(--ink); background:#fff; line-height:1.65; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  .top { display:flex; gap:12px; align-items:center; font-size:15px; margin-bottom:24px; }
+  .top a { color:var(--accent); text-decoration:none; font-weight:700; }
+  .top span { color:var(--muted); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  .standfirst { font-size:1.1rem; color:var(--muted); margin:0 0 8px; }
+  .byline { font-size:.9rem; color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:1.35rem; margin:36px 0 10px; }
+  h3 { font-size:1.1rem; margin:24px 0 8px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:.97rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--soft); }
+  .example { background:var(--soft); border-left:3px solid var(--accent); padding:10px 14px; margin:10px 0; border-radius:4px; }
+  .example .tr { color:var(--muted); display:block; font-size:.95rem; }
+  details { background:var(--soft); padding:10px 14px; border-radius:6px; margin:8px 0; }
+  .cta { display:inline-block; margin:20px 0; padding:12px 18px; background:var(--accent); color:#fff; border-radius:8px; text-decoration:none; font-weight:700; }
+  .related a { color:var(--accent); }
+  .links { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:.9rem; color:var(--muted); }
+  .links a { color:var(--muted); }
+  @media (max-width:600px){ h1{font-size:1.6rem;} th,td{padding:6px;} }
+</style>
+<style>
+  /* Word of the Day page only */
+  .today { font-weight:700; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin:8px 0 12px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; background:#fff; }
+  .card .lang { font-size:.85rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin:0 0 6px; }
+  .card .word { font-size:1.45rem; font-weight:700; line-height:1.25; margin:0; overflow-wrap:anywhere; }
+  .card .rom { color:var(--accent); font-size:.98rem; margin:2px 0 0; }
+  .card .mean { margin:6px 0 10px; }
+  .card .example { margin:0 0 12px; font-size:.95rem; }
+  .card .example .rom-ex { display:block; font-size:.9rem; color:var(--accent); }
+  .card .go { margin-top:auto; color:var(--accent); font-weight:700; text-decoration:none; font-size:.95rem; }
+  .card .go:hover, .card .go:focus { text-decoration:underline; }
+  noscript p { background:var(--soft); padding:10px 14px; border-radius:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">Flashlingo</a> <span>Word of the Day</span></div>
+  <h1>Word of the Day</h1>
+  <p class="standfirst">One everyday word in each of our 12 languages, with an example sentence. A new set appears every day.</p>
+  <p class="byline">By Melvin, founder of Flashlingo · Published 30 November 2026</p>
+
+  <p>Learning a language does not have to mean long study sessions. Meeting one new word a day, seeing it in a short sentence and coming back to it tomorrow is a small habit that is easy to keep. Words stick better when you see them in context and when you return to them more than once, which is the idea behind <a href="blog-spaced-repetition.html">spaced repetition</a>. Pick the language you are learning, read the example out loud, and then test yourself on more words in the quiz.</p>
+
+  <p class="today" id="today-label">Today's words</p>
+  <div class="grid" id="wotd-grid" aria-live="polite"></div>
+  <noscript><p>The daily words need JavaScript to choose today's set. You can still practise on any <a href="index.html">language page</a>.</p></noscript>
+
+  <h2>Practise more</h2>
+  <p>Today's words are a warm-up. Each language on Flashlingo has 1,500 words across Beginner, Intermediate and Expert levels. Try Hard mode, where you type the answer yourself for double points.</p>
+  <a class="cta" href="index.html">Practise more on Flashlingo</a>
+  <p class="related">New to the quiz? Read <a href="how-to-play.html">How to Play</a> or see <a href="how-we-build-word-lists.html">how we build our word lists</a>.</p>
+
+  <nav class="links">
+    <a href="index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="how-to-play.html">How to Play</a> · <a href="how-we-build-word-lists.html">Our Word Lists</a> · <a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // Each entry: [word, romanisation, meaning, example, example romanisation, example translation]
+  // Gender is shown with the article (French, Spanish, German, Italian, Portuguese) or as (m.)/(f.) (Hindi).
+  var LANGS = [
+    { key: "french", name: "French", flag: "🇫🇷", page: "french.html", lang: "fr", words: [
+      ["le pain", "", "bread", "Je mange du pain.", "", "I eat bread."],
+      ["l'eau (f.)", "", "water", "Je bois de l'eau.", "", "I drink water."],
+      ["la maison", "", "house", "La maison est grande.", "", "The house is big."],
+      ["le chat", "", "cat", "Le chat dort.", "", "The cat is sleeping."],
+      ["le chien", "", "dog", "Le chien joue.", "", "The dog is playing."],
+      ["le livre", "", "book", "Je lis un livre.", "", "I am reading a book."],
+      ["la pomme", "", "apple", "La pomme est rouge.", "", "The apple is red."],
+      ["le lait", "", "milk", "Je bois du lait.", "", "I drink milk."],
+      ["l'école (f.)", "", "school", "Elle va à l'école.", "", "She goes to school."],
+      ["le train", "", "train", "Le train arrive.", "", "The train is arriving."],
+      ["la ville", "", "town, city", "J'habite dans une grande ville.", "", "I live in a big city."],
+      ["le soleil", "", "sun", "Le soleil brille.", "", "The sun is shining."],
+      ["la porte", "", "door", "Ferme la porte, s'il te plaît.", "", "Close the door, please."],
+      ["la fenêtre", "", "window", "La fenêtre est ouverte.", "", "The window is open."],
+      ["l'ami (m.)", "", "friend", "C'est mon ami.", "", "He is my friend."],
+      ["manger", "", "to eat", "Nous mangeons ensemble.", "", "We eat together."],
+      ["boire", "", "to drink", "Je bois du café.", "", "I drink coffee."],
+      ["parler", "", "to speak", "Je parle français.", "", "I speak French."],
+      ["dormir", "", "to sleep", "Le bébé dort.", "", "The baby is sleeping."],
+      ["le café", "", "coffee", "Un café, s'il vous plaît.", "", "A coffee, please."],
+      ["la mer", "", "sea", "La mer est bleue.", "", "The sea is blue."],
+      ["le jour", "", "day", "Il y a sept jours dans une semaine.", "", "There are seven days in a week."]
+    ]},
+    { key: "spanish", name: "Spanish", flag: "🇪🇸", page: "spanish.html", lang: "es", words: [
+      ["el pan", "", "bread", "Como pan.", "", "I eat bread."],
+      ["el agua (f.)", "", "water", "Bebo agua.", "", "I drink water."],
+      ["la casa", "", "house", "La casa es grande.", "", "The house is big."],
+      ["el gato", "", "cat", "El gato duerme.", "", "The cat is sleeping."],
+      ["el perro", "", "dog", "El perro juega.", "", "The dog is playing."],
+      ["el libro", "", "book", "Leo un libro.", "", "I am reading a book."],
+      ["la manzana", "", "apple", "La manzana es roja.", "", "The apple is red."],
+      ["la leche", "", "milk", "Bebo leche.", "", "I drink milk."],
+      ["la escuela", "", "school", "Ella va a la escuela.", "", "She goes to school."],
+      ["el tren", "", "train", "El tren llega.", "", "The train is arriving."],
+      ["la ciudad", "", "city", "Vivo en una ciudad grande.", "", "I live in a big city."],
+      ["el sol", "", "sun", "Hace sol.", "", "It is sunny."],
+      ["la puerta", "", "door", "Cierra la puerta, por favor.", "", "Close the door, please."],
+      ["la ventana", "", "window", "La ventana está abierta.", "", "The window is open."],
+      ["el amigo", "", "friend (male)", "Es mi amigo.", "", "He is my friend."],
+      ["comer", "", "to eat", "Comemos juntos.", "", "We eat together."],
+      ["beber", "", "to drink", "Bebo café.", "", "I drink coffee."],
+      ["hablar", "", "to speak", "Hablo español.", "", "I speak Spanish."],
+      ["dormir", "", "to sleep", "El bebé duerme.", "", "The baby is sleeping."],
+      ["el café", "", "coffee", "Un café, por favor.", "", "A coffee, please."],
+      ["el mar", "", "sea", "El mar es azul.", "", "The sea is blue."],
+      ["el día", "", "day", "Hoy es un buen día.", "", "Today is a good day."]
+    ]},
+    { key: "german", name: "German", flag: "🇩🇪", page: "german.html", lang: "de", words: [
+      ["das Brot", "", "bread", "Ich esse Brot.", "", "I eat bread."],
+      ["das Wasser", "", "water", "Ich trinke Wasser.", "", "I drink water."],
+      ["das Haus", "", "house", "Das Haus ist groß.", "", "The house is big."],
+      ["die Katze", "", "cat", "Die Katze schläft.", "", "The cat is sleeping."],
+      ["der Hund", "", "dog", "Der Hund spielt.", "", "The dog is playing."],
+      ["das Buch", "", "book", "Ich lese ein Buch.", "", "I am reading a book."],
+      ["der Apfel", "", "apple", "Der Apfel ist rot.", "", "The apple is red."],
+      ["die Milch", "", "milk", "Ich trinke Milch.", "", "I drink milk."],
+      ["die Schule", "", "school", "Sie geht zur Schule.", "", "She goes to school."],
+      ["der Zug", "", "train", "Der Zug kommt.", "", "The train is coming."],
+      ["die Stadt", "", "town, city", "Ich wohne in einer großen Stadt.", "", "I live in a big city."],
+      ["die Sonne", "", "sun", "Die Sonne scheint.", "", "The sun is shining."],
+      ["die Tür", "", "door", "Mach bitte die Tür zu.", "", "Close the door, please."],
+      ["das Fenster", "", "window", "Das Fenster ist offen.", "", "The window is open."],
+      ["der Freund", "", "friend (male)", "Das ist mein Freund.", "", "That is my friend."],
+      ["essen", "", "to eat", "Wir essen zusammen.", "", "We eat together."],
+      ["trinken", "", "to drink", "Ich trinke Kaffee.", "", "I drink coffee."],
+      ["sprechen", "", "to speak", "Ich spreche Deutsch.", "", "I speak German."],
+      ["schlafen", "", "to sleep", "Das Baby schläft.", "", "The baby is sleeping."],
+      ["der Kaffee", "", "coffee", "Einen Kaffee, bitte.", "", "A coffee, please."],
+      ["das Meer", "", "sea", "Das Meer ist blau.", "", "The sea is blue."],
+      ["der Tag", "", "day", "Heute ist ein schöner Tag.", "", "Today is a lovely day."]
+    ]},
+    { key: "italian", name: "Italian", flag: "🇮🇹", page: "italian.html", lang: "it", words: [
+      ["il pane", "", "bread", "Mangio il pane.", "", "I eat bread."],
+      ["l'acqua (f.)", "", "water", "Bevo acqua.", "", "I drink water."],
+      ["la casa", "", "house", "La casa è grande.", "", "The house is big."],
+      ["il gatto", "", "cat", "Il gatto dorme.", "", "The cat is sleeping."],
+      ["il cane", "", "dog", "Il cane gioca.", "", "The dog is playing."],
+      ["il libro", "", "book", "Leggo un libro.", "", "I am reading a book."],
+      ["la mela", "", "apple", "La mela è rossa.", "", "The apple is red."],
+      ["il latte", "", "milk", "Bevo il latte.", "", "I drink milk."],
+      ["la scuola", "", "school", "Lei va a scuola.", "", "She goes to school."],
+      ["il treno", "", "train", "Il treno arriva.", "", "The train is arriving."],
+      ["la città", "", "city", "Abito in una grande città.", "", "I live in a big city."],
+      ["il sole", "", "sun", "C'è il sole.", "", "It is sunny."],
+      ["la porta", "", "door", "Chiudi la porta, per favore.", "", "Close the door, please."],
+      ["la finestra", "", "window", "La finestra è aperta.", "", "The window is open."],
+      ["l'amico (m.)", "", "friend (male)", "È il mio amico.", "", "He is my friend."],
+      ["mangiare", "", "to eat", "Mangiamo insieme.", "", "We eat together."],
+      ["bere", "", "to drink", "Bevo un caffè.", "", "I drink a coffee."],
+      ["parlare", "", "to speak", "Parlo italiano.", "", "I speak Italian."],
+      ["dormire", "", "to sleep", "Il bambino dorme.", "", "The child is sleeping."],
+      ["il caffè", "", "coffee", "Un caffè, per favore.", "", "A coffee, please."],
+      ["il mare", "", "sea", "Il mare è blu.", "", "The sea is blue."],
+      ["il giorno", "", "day", "Oggi è un bel giorno.", "", "Today is a lovely day."]
+    ]},
+    { key: "portuguese", name: "Portuguese", flag: "🇵🇹", page: "portuguese.html", lang: "pt", words: [
+      ["o pão", "", "bread", "Eu como pão.", "", "I eat bread."],
+      ["a água", "", "water", "Eu bebo água.", "", "I drink water."],
+      ["a casa", "", "house", "A casa é grande.", "", "The house is big."],
+      ["o gato", "", "cat", "O gato dorme.", "", "The cat sleeps."],
+      ["o peixe", "", "fish", "O peixe nada.", "", "The fish swims."],
+      ["o livro", "", "book", "Eu leio um livro.", "", "I read a book."],
+      ["a maçã", "", "apple", "A maçã é vermelha.", "", "The apple is red."],
+      ["o leite", "", "milk", "Eu bebo leite.", "", "I drink milk."],
+      ["a escola", "", "school", "Ela vai à escola.", "", "She goes to school."],
+      ["a mesa", "", "table", "O livro está na mesa.", "", "The book is on the table."],
+      ["a cidade", "", "city", "Eu moro numa cidade grande.", "", "I live in a big city."],
+      ["o sol", "", "sun", "O sol brilha.", "", "The sun is shining."],
+      ["a porta", "", "door", "Feche a porta, por favor.", "", "Close the door, please."],
+      ["a janela", "", "window", "A janela está aberta.", "", "The window is open."],
+      ["o amigo", "", "friend (male)", "Ele é o meu amigo.", "", "He is my friend."],
+      ["comer", "", "to eat", "Nós comemos juntos.", "", "We eat together."],
+      ["beber", "", "to drink", "Eu bebo café.", "", "I drink coffee."],
+      ["falar", "", "to speak", "Eu falo português.", "", "I speak Portuguese."],
+      ["dormir", "", "to sleep", "Eu durmo oito horas.", "", "I sleep eight hours."],
+      ["o café", "", "coffee", "Um café, por favor.", "", "A coffee, please."],
+      ["o mar", "", "sea", "O mar é azul.", "", "The sea is blue."],
+      ["o dia", "", "day", "Hoje é um bom dia.", "", "Today is a good day."]
+    ]},
+    { key: "mandarin", name: "Mandarin", flag: "🇨🇳", page: "mandarin.html", lang: "zh-Hans", words: [
+      ["面包", "miànbāo", "bread", "我吃面包。", "Wǒ chī miànbāo.", "I eat bread."],
+      ["水", "shuǐ", "water", "我喝水。", "Wǒ hē shuǐ.", "I drink water."],
+      ["家", "jiā", "home", "我回家。", "Wǒ huí jiā.", "I am going home."],
+      ["猫", "māo", "cat", "猫在睡觉。", "Māo zài shuìjiào.", "The cat is sleeping."],
+      ["狗", "gǒu", "dog", "我有一只狗。", "Wǒ yǒu yì zhī gǒu.", "I have a dog."],
+      ["书", "shū", "book", "我在看书。", "Wǒ zài kàn shū.", "I am reading a book."],
+      ["苹果", "píngguǒ", "apple", "这个苹果很甜。", "Zhège píngguǒ hěn tián.", "This apple is very sweet."],
+      ["牛奶", "niúnǎi", "milk", "我喝牛奶。", "Wǒ hē niúnǎi.", "I drink milk."],
+      ["学校", "xuéxiào", "school", "她去学校。", "Tā qù xuéxiào.", "She goes to school."],
+      ["火车", "huǒchē", "train", "火车来了。", "Huǒchē lái le.", "The train is here."],
+      ["朋友", "péngyou", "friend", "他是我的朋友。", "Tā shì wǒ de péngyou.", "He is my friend."],
+      ["吃", "chī", "to eat", "我们一起吃饭。", "Wǒmen yìqǐ chī fàn.", "We eat together."],
+      ["喝", "hē", "to drink", "你喝茶吗？", "Nǐ hē chá ma?", "Do you drink tea?"],
+      ["说", "shuō", "to speak, to say", "我说中文。", "Wǒ shuō Zhōngwén.", "I speak Chinese."],
+      ["睡觉", "shuìjiào", "to sleep", "我想睡觉。", "Wǒ xiǎng shuìjiào.", "I want to sleep."],
+      ["茶", "chá", "tea", "我喜欢喝茶。", "Wǒ xǐhuan hē chá.", "I like drinking tea."],
+      ["门", "mén", "door", "请关门。", "Qǐng guān mén.", "Please close the door."],
+      ["米饭", "mǐfàn", "cooked rice", "我吃米饭。", "Wǒ chī mǐfàn.", "I eat rice."],
+      ["今天", "jīntiān", "today", "今天很冷。", "Jīntiān hěn lěng.", "It is cold today."],
+      ["老师", "lǎoshī", "teacher", "她是老师。", "Tā shì lǎoshī.", "She is a teacher."],
+      ["钱", "qián", "money", "我没有钱。", "Wǒ méiyǒu qián.", "I have no money."]
+    ]},
+    { key: "japanese", name: "Japanese", flag: "🇯🇵", page: "japanese.html", lang: "ja", words: [
+      ["パン", "pan", "bread", "パンを食べます。", "Pan o tabemasu.", "I eat bread."],
+      ["水（みず）", "mizu", "water", "水を飲みます。", "Mizu o nomimasu.", "I drink water."],
+      ["家（いえ）", "ie", "house, home", "家に帰ります。", "Ie ni kaerimasu.", "I am going home."],
+      ["猫（ねこ）", "neko", "cat", "猫が寝ています。", "Neko ga nete imasu.", "The cat is sleeping."],
+      ["犬（いぬ）", "inu", "dog", "犬が好きです。", "Inu ga suki desu.", "I like dogs."],
+      ["本（ほん）", "hon", "book", "本を読みます。", "Hon o yomimasu.", "I read a book."],
+      ["りんご", "ringo", "apple", "りんごは赤いです。", "Ringo wa akai desu.", "Apples are red."],
+      ["牛乳（ぎゅうにゅう）", "gyūnyū", "milk", "牛乳を飲みます。", "Gyūnyū o nomimasu.", "I drink milk."],
+      ["学校（がっこう）", "gakkō", "school", "学校に行きます。", "Gakkō ni ikimasu.", "I go to school."],
+      ["電車（でんしゃ）", "densha", "train", "電車が来ました。", "Densha ga kimashita.", "The train has come."],
+      ["友達（ともだち）", "tomodachi", "friend", "彼は私の友達です。", "Kare wa watashi no tomodachi desu.", "He is my friend."],
+      ["食べる（たべる）", "taberu", "to eat", "一緒に食べましょう。", "Issho ni tabemashō.", "Let's eat together."],
+      ["飲む（のむ）", "nomu", "to drink", "お茶を飲みます。", "Ocha o nomimasu.", "I drink tea."],
+      ["話す（はなす）", "hanasu", "to speak", "日本語を話します。", "Nihongo o hanashimasu.", "I speak Japanese."],
+      ["寝る（ねる）", "neru", "to sleep, to go to bed", "早く寝ます。", "Hayaku nemasu.", "I go to bed early."],
+      ["お茶（おちゃ）", "ocha", "tea", "お茶をください。", "Ocha o kudasai.", "Tea, please."],
+      ["ご飯（ごはん）", "gohan", "cooked rice, meal", "ご飯を食べます。", "Gohan o tabemasu.", "I eat rice."],
+      ["今日（きょう）", "kyō", "today", "今日は寒いです。", "Kyō wa samui desu.", "It is cold today."],
+      ["先生（せんせい）", "sensei", "teacher", "先生は優しいです。", "Sensei wa yasashii desu.", "The teacher is kind."],
+      ["雨（あめ）", "ame", "rain", "雨が降っています。", "Ame ga futte imasu.", "It is raining."],
+      ["駅（えき）", "eki", "station", "駅はどこですか。", "Eki wa doko desu ka.", "Where is the station?"]
+    ]},
+    { key: "korean", name: "Korean", flag: "🇰🇷", page: "korean.html", lang: "ko", words: [
+      ["빵", "ppang", "bread", "빵을 먹어요.", "Ppang-eul meogeoyo.", "I eat bread."],
+      ["물", "mul", "water", "물을 마셔요.", "Mureul masyeoyo.", "I drink water."],
+      ["집", "jip", "house, home", "집에 가요.", "Jibe gayo.", "I am going home."],
+      ["고양이", "goyangi", "cat", "고양이가 자요.", "Goyangiga jayo.", "The cat is sleeping."],
+      ["개", "gae", "dog", "개를 좋아해요.", "Gaereul joahaeyo.", "I like dogs."],
+      ["책", "chaek", "book", "책을 읽어요.", "Chaegeul ilgeoyo.", "I read a book."],
+      ["사과", "sagwa", "apple", "사과가 맛있어요.", "Sagwaga masisseoyo.", "The apple is tasty."],
+      ["우유", "uyu", "milk", "우유를 마셔요.", "Uyureul masyeoyo.", "I drink milk."],
+      ["학교", "hakgyo", "school", "학교에 가요.", "Hakgyoe gayo.", "I go to school."],
+      ["기차", "gicha", "train", "기차가 와요.", "Gichaga wayo.", "The train is coming."],
+      ["친구", "chingu", "friend", "제 친구예요.", "Je chinguyeyo.", "This is my friend."],
+      ["먹다", "meokda", "to eat", "같이 먹어요.", "Gachi meogeoyo.", "Let's eat together."],
+      ["마시다", "masida", "to drink", "커피를 마셔요.", "Keopireul masyeoyo.", "I drink coffee."],
+      ["말하다", "malhada", "to speak, to say", "천천히 말해 주세요.", "Cheoncheonhi malhae juseyo.", "Please speak slowly."],
+      ["자다", "jada", "to sleep", "일찍 자요.", "Iljjik jayo.", "I go to bed early."],
+      ["커피", "keopi", "coffee", "커피 주세요.", "Keopi juseyo.", "Coffee, please."],
+      ["밥", "bap", "cooked rice, meal", "밥 먹었어요?", "Bap meogeosseoyo?", "Have you eaten?"],
+      ["오늘", "oneul", "today", "오늘 추워요.", "Oneul chuwoyo.", "It is cold today."],
+      ["선생님", "seonsaengnim", "teacher", "선생님이 친절해요.", "Seonsaengnimi chinjeolhaeyo.", "The teacher is kind."],
+      ["비", "bi", "rain", "비가 와요.", "Biga wayo.", "It is raining."],
+      ["역", "yeok", "station", "역이 어디예요?", "Yeogi eodiyeyo?", "Where is the station?"]
+    ]},
+    { key: "malay", name: "Malay", flag: "🇲🇾", page: "malay.html", lang: "ms", words: [
+      ["roti", "", "bread", "Saya makan roti.", "", "I eat bread."],
+      ["air", "", "water", "Saya minum air.", "", "I drink water."],
+      ["rumah", "", "house", "Rumah itu besar.", "", "That house is big."],
+      ["kucing", "", "cat", "Kucing itu sedang tidur.", "", "The cat is sleeping."],
+      ["anjing", "", "dog", "Anjing itu sedang bermain.", "", "The dog is playing."],
+      ["buku", "", "book", "Saya membaca buku.", "", "I am reading a book."],
+      ["epal", "", "apple", "Epal itu merah.", "", "The apple is red."],
+      ["susu", "", "milk", "Saya minum susu.", "", "I drink milk."],
+      ["sekolah", "", "school", "Dia pergi ke sekolah.", "", "He / She goes to school."],
+      ["kereta api", "", "train", "Kereta api sudah tiba.", "", "The train has arrived."],
+      ["kereta", "", "car", "Kereta itu baru.", "", "That car is new."],
+      ["kawan", "", "friend", "Dia kawan saya.", "", "He / She is my friend."],
+      ["makan", "", "to eat", "Mari kita makan bersama.", "", "Let's eat together."],
+      ["minum", "", "to drink", "Saya minum kopi.", "", "I drink coffee."],
+      ["bercakap", "", "to speak", "Saya boleh bercakap bahasa Melayu.", "", "I can speak Malay."],
+      ["tidur", "", "to sleep", "Saya tidur awal.", "", "I go to bed early."],
+      ["kopi", "", "coffee", "Kopi ini panas.", "", "This coffee is hot."],
+      ["nasi", "", "cooked rice", "Saya suka makan nasi.", "", "I like eating rice."],
+      ["hari ini", "", "today", "Hari ini panas.", "", "It is hot today."],
+      ["guru", "", "teacher", "Dia seorang guru.", "", "He / She is a teacher."],
+      ["hujan", "", "rain", "Hari ini hujan.", "", "It is raining today."],
+      ["pintu", "", "door", "Tolong tutup pintu.", "", "Please close the door."]
+    ]},
+    { key: "vietnamese", name: "Vietnamese", flag: "🇻🇳", page: "vietnamese.html", lang: "vi", words: [
+      ["bánh mì", "", "bread", "Tôi ăn bánh mì.", "", "I eat bread."],
+      ["nước", "", "water", "Tôi uống nước.", "", "I drink water."],
+      ["nhà", "", "house, home", "Nhà này rất đẹp.", "", "This house is very beautiful."],
+      ["con mèo", "", "cat", "Con mèo đang ngủ.", "", "The cat is sleeping."],
+      ["con chó", "", "dog", "Con chó đang chơi.", "", "The dog is playing."],
+      ["sách", "", "book", "Tôi đọc sách.", "", "I read books."],
+      ["quả táo", "", "apple", "Quả táo màu đỏ.", "", "The apple is red."],
+      ["sữa", "", "milk", "Tôi uống sữa.", "", "I drink milk."],
+      ["trường học", "", "school", "Trường học ở gần nhà tôi.", "", "The school is near my house."],
+      ["tàu hỏa", "", "train", "Tàu hỏa đến rồi.", "", "The train has arrived."],
+      ["bạn", "", "friend", "Anh ấy là bạn tôi.", "", "He is my friend."],
+      ["ăn", "", "to eat", "Chúng ta cùng ăn nhé.", "", "Let's eat together."],
+      ["uống", "", "to drink", "Tôi uống cà phê.", "", "I drink coffee."],
+      ["nói", "", "to speak", "Tôi nói tiếng Việt.", "", "I speak Vietnamese."],
+      ["ngủ", "", "to sleep", "Tôi đi ngủ sớm.", "", "I go to bed early."],
+      ["cà phê", "", "coffee", "Cà phê này rất ngon.", "", "This coffee is very good."],
+      ["cơm", "", "cooked rice, meal", "Tôi ăn cơm.", "", "I eat rice."],
+      ["hôm nay", "", "today", "Hôm nay trời nóng.", "", "It is hot today."],
+      ["giáo viên", "", "teacher", "Cô ấy là giáo viên.", "", "She is a teacher."],
+      ["mưa", "", "rain", "Trời đang mưa.", "", "It is raining."],
+      ["cửa", "", "door", "Làm ơn đóng cửa.", "", "Please close the door."],
+      ["trà", "", "tea", "Tôi thích uống trà.", "", "I like drinking tea."]
+    ]},
+    { key: "indonesian", name: "Indonesian", flag: "🇮🇩", page: "indonesian.html", lang: "id", words: [
+      ["roti", "", "bread", "Saya makan roti.", "", "I eat bread."],
+      ["air", "", "water", "Saya minum air.", "", "I drink water."],
+      ["rumah", "", "house", "Rumah itu besar.", "", "That house is big."],
+      ["kucing", "", "cat", "Kucing itu sedang tidur.", "", "The cat is sleeping."],
+      ["anjing", "", "dog", "Anjing itu sedang bermain.", "", "The dog is playing."],
+      ["buku", "", "book", "Saya membaca buku.", "", "I am reading a book."],
+      ["apel", "", "apple", "Apel itu merah.", "", "The apple is red."],
+      ["susu", "", "milk", "Saya minum susu.", "", "I drink milk."],
+      ["sekolah", "", "school", "Dia pergi ke sekolah.", "", "He / She goes to school."],
+      ["kereta api", "", "train", "Kereta api sudah datang.", "", "The train has arrived."],
+      ["mobil", "", "car", "Mobil itu baru.", "", "That car is new."],
+      ["teman", "", "friend", "Dia teman saya.", "", "He / She is my friend."],
+      ["makan", "", "to eat", "Mari kita makan bersama.", "", "Let's eat together."],
+      ["minum", "", "to drink", "Saya minum kopi.", "", "I drink coffee."],
+      ["berbicara", "", "to speak", "Saya bisa berbicara bahasa Indonesia.", "", "I can speak Indonesian."],
+      ["tidur", "", "to sleep", "Saya tidur jam sepuluh.", "", "I go to bed at ten o'clock."],
+      ["kopi", "", "coffee", "Kopi ini panas.", "", "This coffee is hot."],
+      ["nasi", "", "cooked rice", "Saya suka makan nasi.", "", "I like eating rice."],
+      ["hari ini", "", "today", "Hari ini panas.", "", "It is hot today."],
+      ["guru", "", "teacher", "Dia seorang guru.", "", "He / She is a teacher."],
+      ["hujan", "", "rain", "Hari ini hujan.", "", "It is raining today."],
+      ["pintu", "", "door", "Tolong tutup pintu.", "", "Please close the door."]
+    ]},
+    { key: "hindi", name: "Hindi", flag: "🇮🇳", page: "hindi.html", lang: "hi", words: [
+      ["रोटी (f.)", "roṭī", "flatbread, bread", "हम रोटी खाते हैं।", "Ham roṭī khāte hain.", "We eat roti."],
+      ["पानी (m.)", "pānī", "water", "हम पानी पीते हैं।", "Ham pānī pīte hain.", "We drink water."],
+      ["घर (m.)", "ghar", "house, home", "यह मेरा घर है।", "Yah merā ghar hai.", "This is my house."],
+      ["बिल्ली (f.)", "billī", "cat", "बिल्ली सो रही है।", "Billī so rahī hai.", "The cat is sleeping."],
+      ["कुत्ता (m.)", "kuttā", "dog", "कुत्ता खेल रहा है।", "Kuttā khel rahā hai.", "The dog is playing."],
+      ["किताब (f.)", "kitāb", "book", "यह किताब अच्छी है।", "Yah kitāb acchī hai.", "This book is good."],
+      ["सेब (m.)", "seb", "apple", "सेब लाल है।", "Seb lāl hai.", "The apple is red."],
+      ["दूध (m.)", "dūdh", "milk", "हम दूध पीते हैं।", "Ham dūdh pīte hain.", "We drink milk."],
+      ["स्कूल (m.)", "skūl", "school", "बच्चे स्कूल जाते हैं।", "Bacche skūl jāte hain.", "The children go to school."],
+      ["दरवाज़ा (m.)", "darvāzā", "door", "दरवाज़ा बंद करो।", "Darvāzā band karo.", "Close the door."],
+      ["दोस्त (m./f.)", "dost", "friend", "वह मेरा दोस्त है।", "Vah merā dost hai.", "He is my friend."],
+      ["खाना", "khānā", "to eat; food", "हम साथ में खाना खाते हैं।", "Ham sāth mein khānā khāte hain.", "We eat together."],
+      ["पीना", "pīnā", "to drink", "वह चाय पीती है।", "Vah chāy pītī hai.", "She drinks tea."],
+      ["बोलना", "bolnā", "to speak", "वह हिंदी बोलता है।", "Vah hindī boltā hai.", "He speaks Hindi."],
+      ["सोना", "sonā", "to sleep", "बच्चा सो रहा है।", "Bacchā so rahā hai.", "The child is sleeping."],
+      ["चाय (f.)", "chāy", "tea", "चाय गरम है।", "Chāy garam hai.", "The tea is hot."],
+      ["चावल (m.)", "chāval", "rice", "हम चावल खाते हैं।", "Ham chāval khāte hain.", "We eat rice."],
+      ["आज", "āj", "today", "आज बहुत गरमी है।", "Āj bahut garmī hai.", "It is very hot today."],
+      ["शिक्षक (m.)", "shikshak", "teacher", "वह शिक्षक है।", "Vah shikshak hai.", "He is a teacher."],
+      ["बारिश (f.)", "bārish", "rain", "बारिश हो रही है।", "Bārish ho rahī hai.", "It is raining."],
+      ["स्टेशन (m.)", "sṭeshan", "station", "स्टेशन कहाँ है?", "Sṭeshan kahān hai?", "Where is the station?"]
+    ]}
+  ];
+
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  // Today's local date. Optional ?date=YYYY-MM-DD for previewing another day.
+  function getDate() {
+    var d = new Date();
+    try {
+      var p = new URLSearchParams(window.location.search).get("date");
+      if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) {
+        var parts = p.split("-");
+        var t = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+        if (!isNaN(t.getTime())) d = t;
+      }
+    } catch (e) {}
+    return d;
+  }
+
+  // Whole days since 1 Jan 1970 for the calendar date (timezone-safe), so the
+  // same date always gives the same words, and the words change each day.
+  function dayNumber(d) {
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+
+  function el(tag, cls, text, lang) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    if (lang) e.lang = lang;
+    return e;
+  }
+
+  function render() {
+    var d = getDate();
+    var n = dayNumber(d);
+    document.getElementById("today-label").textContent =
+      "Today's words: " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+    var grid = document.getElementById("wotd-grid");
+    grid.textContent = "";
+    LANGS.forEach(function (L, i) {
+      // Offset each language so they do not all show the same meaning on the same day.
+      var idx = ((n + i * 5) % L.words.length + L.words.length) % L.words.length;
+      var w = L.words[idx];
+      var card = el("article", "card");
+      card.appendChild(el("p", "lang", L.flag + " " + L.name));
+      card.appendChild(el("p", "word", w[0], L.lang));
+      if (w[1]) card.appendChild(el("p", "rom", w[1]));
+      card.appendChild(el("p", "mean", "Meaning: " + w[2]));
+      var ex = el("div", "example");
+      ex.appendChild(el("span", "", w[3], L.lang));
+      if (w[4]) ex.appendChild(el("span", "rom-ex", w[4]));
+      ex.appendChild(el("span", "tr", w[5]));
+      card.appendChild(ex);
+      var a = el("a", "go", "Practise " + L.name + " →");
+      a.href = L.page;
+      card.appendChild(a);
+      grid.appendChild(card);
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

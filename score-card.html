@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Score Card — Flashlingo</title>
+<meta name="description" content="Make a shareable Flashlingo score card showing your language, level, score and accuracy, then share it or download it as an image.">
+<link rel="canonical" href="https://www.flashlingolanguage.com/score-card.html">
+<style>
+  :root { --ink:#1f2430; --muted:#5b6475; --line:#e3e6ee; --accent:#4f46e5; --soft:#f5f6fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; color:var(--ink); background:#fff; line-height:1.65; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  .top { display:flex; gap:12px; align-items:center; font-size:15px; margin-bottom:24px; }
+  .top a { color:var(--accent); text-decoration:none; font-weight:700; }
+  .top span { color:var(--muted); }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  .standfirst { font-size:1.1rem; color:var(--muted); margin:0 0 8px; }
+  .byline { font-size:.9rem; color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:1.35rem; margin:36px 0 10px; }
+  h3 { font-size:1.1rem; margin:24px 0 8px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:.97rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--soft); }
+  .example { background:var(--soft); border-left:3px solid var(--accent); padding:10px 14px; margin:10px 0; border-radius:4px; }
+  .example .tr { color:var(--muted); display:block; font-size:.95rem; }
+  details { background:var(--soft); padding:10px 14px; border-radius:6px; margin:8px 0; }
+  .cta { display:inline-block; margin:20px 0; padding:12px 18px; background:var(--accent); color:#fff; border-radius:8px; text-decoration:none; font-weight:700; }
+  .related a { color:var(--accent); }
+  .links { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:.9rem; color:var(--muted); }
+  .links a { color:var(--muted); }
+  @media (max-width:600px){ h1{font-size:1.6rem;} th,td{padding:6px;} }
+</style>
+<style>
+  /* Score card page only */
+  .hidden { display:none !important; }
+  #card { display:block; width:100%; max-width:540px; height:auto; aspect-ratio:1/1; border-radius:12px; border:1px solid var(--line); margin:0 0 16px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 10px; }
+  .btn { font:inherit; font-weight:700; font-size:1rem; padding:12px 18px; border-radius:8px; border:2px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn.alt { background:#fff; color:var(--accent); }
+  .msg { min-height:1.6em; color:var(--muted); font-size:.95rem; margin:0 0 8px; }
+  form.sc { background:var(--soft); border-radius:10px; padding:16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px 16px; }
+  form.sc label { display:flex; flex-direction:column; font-size:.92rem; font-weight:600; gap:4px; }
+  form.sc select, form.sc input { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); width:100%; }
+  form.sc .full { grid-column:1/-1; }
+  .error { color:#b42318; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">Flashlingo</a> <span>Score Card</span></div>
+  <h1>Your Flashlingo Score Card</h1>
+  <p class="standfirst">Turn your quiz result into an image you can share with friends or keep as a record of your progress.</p>
+  <p class="byline">By Melvin, founder of Flashlingo · Published 30 November 2026</p>
+
+  <section id="result" class="hidden" aria-live="polite">
+    <canvas id="card" width="1080" height="1080" role="img" aria-label="Flashlingo score card"></canvas>
+    <div class="actions">
+      <button type="button" class="btn" id="share-btn">Share</button>
+      <button type="button" class="btn alt" id="download-btn">Download image</button>
+      <a class="btn alt" id="play-btn" href="index.html">Play again</a>
+    </div>
+    <p class="msg" id="msg"></p>
+    <p><a href="score-card.html" style="color:var(--accent)">Make a different score card</a></p>
+  </section>
+
+  <section id="entry" class="hidden">
+    <p id="entry-error" class="error hidden"></p>
+    <p>Finished a round? Enter your result below to make your card.</p>
+    <form class="sc" id="sc-form" action="score-card.html" method="get">
+      <label>Language
+        <select name="lang" id="f-lang" required></select>
+      </label>
+      <label>Level
+        <select name="level" id="f-level" required>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="expert">Expert</option>
+        </select>
+      </label>
+      <label>Mode
+        <select name="mode" id="f-mode" required>
+          <option value="easy">Easy (multiple choice)</option>
+          <option value="hard">Hard (type the answer)</option>
+        </select>
+      </label>
+      <label>Score (points)
+        <input type="number" name="score" id="f-score" min="0" max="1000000" step="1" required inputmode="numeric">
+      </label>
+      <label>Correct answers
+        <input type="number" name="correct" id="f-correct" min="0" max="10000" step="1" required inputmode="numeric">
+      </label>
+      <label>Total questions
+        <input type="number" name="total" id="f-total" min="1" max="10000" step="1" required inputmode="numeric">
+      </label>
+      <div class="full"><button type="submit" class="btn">Make my score card</button></div>
+    </form>
+  </section>
+
+  <h2>How it works</h2>
+  <p>Your score card is drawn on your own device from the numbers in the page address, so there is nothing to sign up for. Tap <strong>Share</strong> to send the image straight to an app on your phone, or <strong>Download image</strong> to save it. Want a better score? Read <a href="how-to-play.html" style="color:var(--accent)">How to Play</a> for tips on Easy and Hard mode.</p>
+
+  <nav class="links">
+    <a href="index.html">Home</a> · <a href="blog.html">Blog</a> · <a href="how-to-play.html">How to Play</a> · <a href="how-we-build-word-lists.html">Our Word Lists</a> · <a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SITE = "https://www.flashlingolanguage.com";
+  var LANGS = {
+    french:     { name: "French",     flag: "🇫🇷", code: "FR" },
+    spanish:    { name: "Spanish",    flag: "🇪🇸", code: "ES" },
+    german:     { name: "German",     flag: "🇩🇪", code: "DE" },
+    italian:    { name: "Italian",    flag: "🇮🇹", code: "IT" },
+    portuguese: { name: "Portuguese", flag: "🇵🇹", code: "PT" },
+    mandarin:   { name: "Mandarin",   flag: "🇨🇳", code: "ZH" },
+    japanese:   { name: "Japanese",   flag: "🇯🇵", code: "JA" },
+    korean:     { name: "Korean",     flag: "🇰🇷", code: "KO" },
+    malay:      { name: "Malay",      flag: "🇲🇾", code: "MS" },
+    vietnamese: { name: "Vietnamese", flag: "🇻🇳", code: "VI" },
+    indonesian: { name: "Indonesian", flag: "🇮🇩", code: "ID" },
+    hindi:      { name: "Hindi",      flag: "🇮🇳", code: "HI" }
+  };
+  var LEVELS = { beginner: "Beginner", intermediate: "Intermediate", expert: "Expert" };
+  var MODES = { easy: "Easy mode", hard: "Hard mode" };
+  var FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = null;
+
+  function intParam(p, name) {
+    var v = p.get(name);
+    if (v === null || !/^\d{1,7}$/.test(v.trim())) return null;
+    return parseInt(v, 10);
+  }
+
+  function readParams() {
+    var p;
+    try { p = new URLSearchParams(window.location.search); } catch (e) { return { empty: true }; }
+    if (!p.has("lang") && !p.has("score")) return { empty: true };
+    var lang = (p.get("lang") || "").toLowerCase();
+    var level = (p.get("level") || "").toLowerCase();
+    var mode = (p.get("mode") || "").toLowerCase();
+    var score = intParam(p, "score"), correct = intParam(p, "correct"), total = intParam(p, "total");
+    var errors = [];
+    if (!LANGS[lang]) errors.push("language");
+    if (!LEVELS[level]) errors.push("level");
+    if (!MODES[mode]) errors.push("mode");
+    if (score === null || score > 1000000) errors.push("score");
+    if (total === null || total < 1 || total > 10000) errors.push("total questions");
+    if (correct === null || (total !== null && correct > total)) errors.push("correct answers");
+    return { lang: lang, level: level, mode: mode, score: score, correct: correct, total: total, errors: errors };
+  }
+
+  // Does this device draw flag emoji in colour? (Windows usually shows letters instead.)
+  function flagEmojiSupported() {
+    try {
+      var c = document.createElement("canvas");
+      c.width = c.height = 32;
+      var x = c.getContext("2d");
+      x.textBaseline = "top";
+      x.font = "28px " + FONT;
+      x.fillStyle = "#000";
+      x.fillText("🇫🇷", 0, 0);
+      var d = x.getImageData(0, 0, 32, 32).data;
+      for (var i = 0; i < d.length; i += 4) {
+        if (d[i + 3] > 0 && (Math.abs(d[i] - d[i + 1]) > 40 || Math.abs(d[i + 1] - d[i + 2]) > 40)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function fitText(ctx, text, maxW, size, weight) {
+    var s = size;
+    do { ctx.font = weight + " " + s + "px " + FONT; s -= 4; } while (ctx.measureText(text).width > maxW && s > 20);
+  }
+
+  function draw(s) {
+    var c = $("card"), ctx = c.getContext("2d");
+    var W = c.width, H = c.height, L = LANGS[s.lang];
+    var acc = Math.round((s.correct / s.total) * 100);
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#4f46e5");
+    g.addColorStop(1, "#7c3aed");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, 70, 170, W - 140, 740, 40);
+    ctx.fill();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 84px " + FONT;
+    ctx.fillText("Flashlingo", W / 2, 120);
+
+    // Language line with flag (emoji where supported, otherwise a code badge)
+    var langText = L.name;
+    ctx.font = "800 64px " + FONT;
+    var tw = ctx.measureText(langText).width;
+    var badgeW = 104, gap = 22, total = badgeW + gap + tw, x0 = (W - total) / 2, y = 300;
+    if (flagEmojiSupported()) {
+      ctx.font = "80px " + FONT;
+      ctx.textAlign = "left";
+      ctx.fillText(L.flag, x0, y + 8);
+    } else {
+      ctx.fillStyle = "#eef0ff";
+      roundRect(ctx, x0, y - 62, badgeW, 76, 14);
+      ctx.fill();
+      ctx.fillStyle = "#4f46e5";
+      ctx.font = "800 40px " + FONT;
+      ctx.textAlign = "center";
+      ctx.fillText(L.code, x0 + badgeW / 2, y - 10);
+    }
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1f2430";
+    ctx.font = "800 64px " + FONT;
+    ctx.fillText(langText, x0 + badgeW + gap, y);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#5b6475";
+    ctx.font = "600 40px " + FONT;
+    ctx.fillText(LEVELS[s.level] + " · " + MODES[s.mode], W / 2, 380);
+
+    ctx.fillStyle = "#4f46e5";
+    fitText(ctx, String(s.score), W - 240, 220, "800");
+    ctx.fillText(String(s.score), W / 2, 610);
+    ctx.fillStyle = "#5b6475";
+    ctx.font = "700 44px " + FONT;
+    ctx.fillText("points", W / 2, 675);
+
+    ctx.strokeStyle = "#e3e6ee";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(170, 735); ctx.lineTo(W - 170, 735); ctx.stroke();
+
+    ctx.fillStyle = "#1f2430";
+    ctx.font = "800 60px " + FONT;
+    ctx.fillText(acc + "% accuracy", W / 2, 818);
+    ctx.fillStyle = "#5b6475";
+    ctx.font = "600 38px " + FONT;
+    ctx.fillText(s.correct + " of " + s.total + " correct", W / 2, 870);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 44px " + FONT;
+    ctx.fillText("flashlingolanguage.com", W / 2, 990);
+    ctx.font = "500 32px " + FONT;
+    ctx.fillText("Free flashcard quizzes in 12 languages", W / 2, 1040);
+  }
+
+  function shareUrl(s) {
+    return SITE + "/score-card.html?lang=" + s.lang + "&level=" + s.level + "&mode=" + s.mode +
+      "&score=" + s.score + "&correct=" + s.correct + "&total=" + s.total;
+  }
+  function shareText(s) {
+    return "I scored " + s.score + " points (" + Math.round(s.correct / s.total * 100) + "% accuracy) in " +
+      LANGS[s.lang].name + " " + LEVELS[s.level] + ", " + MODES[s.mode] + " on Flashlingo. Can you beat it?";
+  }
+  function fileName(s) { return "flashlingo-" + s.lang + "-" + s.level + "-" + s.score + ".png"; }
+
+  function getBlob() {
+    return new Promise(function (resolve) {
+      var c = $("card");
+      if (c.toBlob) c.toBlob(function (b) { resolve(b); }, "image/png");
+      else resolve(null);
+    });
+  }
+
+  function say(t) { $("msg").textContent = t; }
+
+  function download() {
+    var s = state;
+    getBlob().then(function (blob) {
+      var a = document.createElement("a");
+      var url = blob ? URL.createObjectURL(blob) : $("card").toDataURL("image/png");
+      a.href = url;
+      a.download = fileName(s);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (blob) setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      say("Image saved. Look in your downloads or photos.");
+    });
+  }
+
+  function copyLink(s) {
+    var link = shareUrl(s);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(shareText(s) + " " + link).then(function () {
+        say("Link copied. Paste it anywhere, or use Download image to share the picture.");
+      }, function () { say("Sharing isn't available here. Use Download image, then share the picture."); });
+    }
+    say("Sharing isn't available here. Use Download image, then share the picture.");
+    return Promise.resolve();
+  }
+
+  function share() {
+    var s = state;
+    getBlob().then(function (blob) {
+      var file = null;
+      try { if (blob && typeof File === "function") file = new File([blob], fileName(s), { type: "image/png" }); } catch (e) {}
+      var data = { title: "My Flashlingo score", text: shareText(s) + " " + shareUrl(s) };
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        data.files = [file];
+        return navigator.share(data).then(function () { say("Shared!"); }, function (err) {
+          if (err && err.name === "AbortError") return;
+          return copyLink(s);
+        });
+      }
+      if (navigator.share) {
+        return navigator.share({ title: data.title, text: shareText(s), url: shareUrl(s) })
+          .then(function () { say("Shared!"); }, function (err) {
+            if (err && err.name === "AbortError") return;
+            return copyLink(s);
+          });
+      }
+      return copyLink(s);
+    });
+  }
+
+  function buildForm(prev) {
+    var sel = $("f-lang");
+    Object.keys(LANGS).forEach(function (k) {
+      var o = document.createElement("option");
+      o.value = k; o.textContent = LANGS[k].name;
+      sel.appendChild(o);
+    });
+    if (prev) {
+      if (LANGS[prev.lang]) sel.value = prev.lang;
+      if (LEVELS[prev.level]) $("f-level").value = prev.level;
+      if (MODES[prev.mode]) $("f-mode").value = prev.mode;
+      if (prev.score !== null && prev.score !== undefined) $("f-score").value = prev.score;
+      if (prev.correct !== null && prev.correct !== undefined) $("f-correct").value = prev.correct;
+      if (prev.total !== null && prev.total !== undefined) $("f-total").value = prev.total;
+    }
+    $("sc-form").addEventListener("submit", function (e) {
+      var c = parseInt($("f-correct").value, 10), t = parseInt($("f-total").value, 10);
+      if (!isNaN(c) && !isNaN(t) && c > t) {
+        e.preventDefault();
+        var er = $("entry-error");
+        er.textContent = "Correct answers can't be more than total questions.";
+        er.classList.remove("hidden");
+      }
+    });
+  }
+
+  function init() {
+    var p = readParams();
+    if (p.empty || p.errors.length) {
+      buildForm(p.empty ? null : p);
+      if (!p.empty) {
+        var er = $("entry-error");
+        er.textContent = "Some details were missing or not valid (" + p.errors.join(", ") + "). Please check them below.";
+        er.classList.remove("hidden");
+      }
+      $("entry").classList.remove("hidden");
+      return;
+    }
+    state = p;
+    $("result").classList.remove("hidden");
+    $("play-btn").href = p.lang + ".html";
+    $("play-btn").setAttribute("aria-label", "Play " + LANGS[p.lang].name + " again");
+    draw(p);
+    $("share-btn").addEventListener("click", share);
+    $("download-btn").addEventListener("click", download);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
